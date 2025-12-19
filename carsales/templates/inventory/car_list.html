@@ -1,0 +1,24 @@
+{% extends 'inventory/base.html' %}
+{% block content %}
+<h2>Available Cars</h2>
+<form method="get" action=".">
+  <input type="text" name="q" placeholder="Search make, model or year" value="{{ request.GET.q|default_if_none:'' }}">
+  <button type="submit">Search</button>
+</form>
+<ul>
+  {% for car in cars %}
+    <li>
+      <a href="{{ car.get_absolute_url }}">{{ car }} - ${{ car.price }}</a>
+    </li>
+  {% empty %}
+    <li>No cars found.</li>
+  {% endfor %}
+</ul>
+{% if is_paginated %}
+  <div>
+    {% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}">Previous</a>{% endif %}
+    Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+    {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}">Next</a>{% endif %}
+  </div>
+{% endif %}
+{% endblock %}

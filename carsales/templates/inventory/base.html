@@ -1,0 +1,25 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Car Sales</title>
+  <link rel="stylesheet" href="https://cdn.simplecss.org/simple.css">
+  <link rel="stylesheet" href="{% static 'styles.css' %}">
+  <style>
+    .gallery img{max-width:200px; margin:4px}
+  </style>
+</head>
+<body>
+<header>
+  <h1><a href="/">Car Sales</a></h1>
+</header>
+<main>
+  {% block content %}{% endblock %}
+</main>
+<footer>
+  <small>Car Sales &copy; 2025</small>
+</footer>
+</body>
+</html>
